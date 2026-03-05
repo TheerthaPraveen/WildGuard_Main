@@ -265,11 +265,11 @@ class Detection(Document):
     )
     
     # Image-specific (if detection_type == 'image')
-    image_url = URLField()
+    image_url = StringField()  # Relative path like /media/detections/...
     objects_detected = ListField(EmbeddedDocumentField(ObjectDetection))
     
     # Audio-specific (if detection_type == 'audio')
-    audio_url = URLField()
+    audio_url = StringField()  # Relative path like /media/detections/...
     audio_classification_probabilities = ListField(EmbeddedDocumentField(AudioProbability))
     
     # Late fusion fields (populated when detection_type == 'fused')
@@ -297,6 +297,16 @@ class Detection(Document):
         'indexes': ['camera_trap', 'detected_object', 'alert_level', 'created_at'],
     }
 
+    @staticmethod
+    def _normalize_url(url):
+        """Strip absolute URL prefix from legacy records."""
+        if not url:
+            return url
+        if url.startswith('http://') or url.startswith('https://'):
+            from urllib.parse import urlparse
+            return urlparse(url).path
+        return url
+
     def to_dict(self, include_evidence=False):
         try:
             # Safe access to camera reference
@@ -320,8 +330,8 @@ class Detection(Document):
             'false_positive': self.false_positive,
             'notes': self.notes,
             'created_at': self.created_at.isoformat() if self.created_at else None,
-            'image_url': self.image_url if self.detection_type in ('image', 'fused') else None,
-            'audio_url': self.audio_url if self.detection_type in ('audio', 'fused') else None,
+            'image_url': self._normalize_url(self.image_url) if self.detection_type in ('image', 'fused') else None,
+            'audio_url': self._normalize_url(self.audio_url) if self.detection_type in ('audio', 'fused') else None,
             # Late fusion fields
             'visual_confidence': self.visual_confidence,
             'audio_confidence': self.audio_confidence,

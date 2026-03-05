@@ -6,6 +6,23 @@ import { Button } from '../shared/Button';
 import { Form, FormGroup, Label, Select, FormRow } from '../shared/Form';
 import api from '../../services/api';
 
+// Backend base URL for resolving media paths
+const BACKEND_URL = process.env.REACT_APP_API_URL
+  ? process.env.REACT_APP_API_URL.replace(/\/api$/, '')
+  : 'http://localhost:8000';
+
+/**
+ * Resolve a media URL against the backend host.
+ * Handles relative paths like /media/detections/... by prepending the backend origin.
+ */
+const resolveMediaUrl = (url) => {
+  if (!url) return null;
+  // Already absolute
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  // Relative path — prefix with backend host
+  return `${BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
 /**
  * Real-Time Alerts Component
  * Display and filter active alerts with interactive functionality
@@ -237,7 +254,7 @@ const AlertsPage = () => {
               {selectedAlert.image_url && (
                 <MediaSection>
                   <MediaLabel>📷 Image Evidence</MediaLabel>
-                  <MediaImage src={selectedAlert.image_url} alt="Detection" />
+                  <MediaImage src={resolveMediaUrl(selectedAlert.image_url)} alt="Detection" />
                 </MediaSection>
               )}
 
@@ -246,7 +263,7 @@ const AlertsPage = () => {
                 <MediaSection>
                   <MediaLabel>🔊 Audio Evidence</MediaLabel>
                   <AudioPlayer controls>
-                    <source src={selectedAlert.audio_url} type="audio/wav" />
+                    <source src={resolveMediaUrl(selectedAlert.audio_url)} type="audio/wav" />
                     Your browser does not support audio playback.
                   </AudioPlayer>
                 </MediaSection>

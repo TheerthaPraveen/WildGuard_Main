@@ -21,6 +21,24 @@ def _ensure_thread_context():
     if not hasattr(_me_thread_locals, 'no_dereferencing_class'):
         _me_thread_locals.no_dereferencing_class = set()
 
+
+def _normalize_media_url(url):
+    """Normalize legacy absolute URLs to relative paths.
+    
+    Old records may have 'http://localhost:8000/media/...' stored,
+    which breaks when the host/port changes. Strip the prefix to
+    get a relative path that Django's media serving can handle.
+    """
+    if not url:
+        return url
+    # Strip any http://host:port prefix, keep the /media/... path
+    if url.startswith('http://') or url.startswith('https://'):
+        from urllib.parse import urlparse
+        parsed = urlparse(url)
+        return parsed.path
+    return url
+
+
 print("=== DETECTION VIEWS MODULE LOADED ===")
 
 
@@ -92,8 +110,8 @@ def list_detections(request):
                 'false_positive': det.get('false_positive', False),
                 'notes': det.get('notes', ''),
                 'created_at': det.get('created_at').isoformat() if det.get('created_at') else None,
-                'image_url': det.get('image_url') if detection_type in ('image', 'fused') else None,
-                'audio_url': det.get('audio_url') if detection_type in ('audio', 'fused') else None,
+                'image_url': _normalize_media_url(det.get('image_url')) if detection_type in ('image', 'fused') else None,
+                'audio_url': _normalize_media_url(det.get('audio_url')) if detection_type in ('audio', 'fused') else None,
                 # Late fusion fields
                 'visual_confidence': det.get('visual_confidence'),
                 'audio_confidence': det.get('audio_confidence'),

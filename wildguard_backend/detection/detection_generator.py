@@ -38,7 +38,7 @@ def get_dataset_paths():
 
 
 def copy_media_file(source_path, media_root):
-    """Copy file to media directory and return URL."""
+    """Copy file to media directory and return relative URL."""
     media_dir = Path(media_root) / "detections"
     os.makedirs(media_dir, exist_ok=True)
     
@@ -48,7 +48,12 @@ def copy_media_file(source_path, media_root):
     
     try:
         shutil.copy2(source_path, dest_path)
-        return f"http://localhost:8000/media/detections/{filename}"
+        # Verify the file was actually written
+        if not dest_path.exists():
+            logger.error(f"File copy appeared to succeed but file not found: {dest_path}")
+            return None
+        # Return relative URL path (works regardless of host/port)
+        return f"/media/detections/{filename}"
     except Exception as e:
         logger.error(f"Failed to copy media file: {e}")
         return None

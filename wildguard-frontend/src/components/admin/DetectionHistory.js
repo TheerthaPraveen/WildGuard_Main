@@ -8,6 +8,21 @@ import { Button } from '../shared/Button';
 import Modal from '../shared/Modal';
 import api from '../../services/api';
 
+// Backend base URL for resolving media paths
+const BACKEND_URL = process.env.REACT_APP_API_URL
+  ? process.env.REACT_APP_API_URL.replace(/\/api$/, '')
+  : 'http://localhost:8000';
+
+/**
+ * Resolve a media URL against the backend host.
+ * Handles relative paths like /media/detections/... by prepending the backend origin.
+ */
+const resolveMediaUrl = (url) => {
+  if (!url) return null;
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  return `${BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
 /**
  * Detection History Component
  * View and filter detection records
@@ -306,7 +321,7 @@ const DetectionHistory = () => {
                   {/* Image evidence */}
                   {selectedDetection.image_url ? (
                     <img
-                      src={selectedDetection.image_url}
+                      src={resolveMediaUrl(selectedDetection.image_url)}
                       alt={selectedDetection.detected_object}
                       style={{ width: '100%', borderRadius: '8px', maxHeight: '400px', objectFit: 'contain', marginBottom: '16px' }}
                       onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/400x300?text=Image+Load+Error'; }}
@@ -323,7 +338,7 @@ const DetectionHistory = () => {
                     <div style={{ fontSize: '24px', marginBottom: '8px' }}>🔊 Audio Evidence</div>
                     {selectedDetection.audio_url ? (
                       <audio controls style={{ width: '100%' }}>
-                        <source src={selectedDetection.audio_url} type="audio/wav" />
+                        <source src={resolveMediaUrl(selectedDetection.audio_url)} type="audio/wav" />
                         Your browser does not support the audio element.
                       </audio>
                     ) : (
@@ -358,7 +373,7 @@ const DetectionHistory = () => {
                   <div style={{ fontSize: '48px', marginBottom: '16px' }}>🔊</div>
                   {selectedDetection.audio_url ? (
                     <audio controls style={{ width: '100%' }}>
-                      <source src={selectedDetection.audio_url} type="audio/wav" />
+                      <source src={resolveMediaUrl(selectedDetection.audio_url)} type="audio/wav" />
                       Your browser does not support the audio element.
                     </audio>
                   ) : (
@@ -367,7 +382,7 @@ const DetectionHistory = () => {
                 </div>
               ) : selectedDetection.image_url ? (
                 <img
-                  src={selectedDetection.image_url}
+                  src={resolveMediaUrl(selectedDetection.image_url)}
                   alt={selectedDetection.detected_object}
                   style={{ width: '100%', borderRadius: '8px', maxHeight: '500px', objectFit: 'contain' }}
                   onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/400x300?text=Image+Load+Error'; }}

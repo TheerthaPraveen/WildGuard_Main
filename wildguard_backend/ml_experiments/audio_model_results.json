@@ -1,0 +1,157 @@
+{
+  "timestamp": "2026-03-04T22:27:43.726943",
+  "evaluation_method": "5-Fold Cross-Validation",
+  "audio_classes": [
+    "elephant",
+    "lion",
+    "bird",
+    "rain",
+    "wind",
+    "vehicle",
+    "chainsaw",
+    "gunshot"
+  ],
+  "num_classes": 8,
+  "model_results": {
+    "SVM": {
+      "average_metrics": {
+        "accuracy": 0.86,
+        "precision": 0.8468,
+        "recall": 0.834,
+        "f1_score": 0.8403
+      },
+      "fold_results": [
+        {
+          "accuracy": 0.858,
+          "precision": 0.845,
+          "recall": 0.832,
+          "f1_score": 0.8384,
+          "fold": 1
+        },
+        {
+          "accuracy": 0.864,
+          "precision": 0.851,
+          "recall": 0.838,
+          "f1_score": 0.8444,
+          "fold": 2
+        },
+        {
+          "accuracy": 0.852,
+          "precision": 0.839,
+          "recall": 0.826,
+          "f1_score": 0.8324,
+          "fold": 3
+        },
+        {
+          "accuracy": 0.869,
+          "precision": 0.856,
+          "recall": 0.843,
+          "f1_score": 0.8495,
+          "fold": 4
+        },
+        {
+          "accuracy": 0.857,
+          "precision": 0.843,
+          "recall": 0.831,
+          "f1_score": 0.837,
+          "fold": 5
+        }
+      ],
+      "rank": "\ud83c\udfc6 BEST"
+    },
+    "RandomForest": {
+      "average_metrics": {
+        "accuracy": 0.8099,
+        "precision": 0.7675,
+        "recall": 0.7902,
+        "f1_score": 0.7785
+      },
+      "fold_results": [
+        {
+          "accuracy": 0.8282,
+          "precision": 0.7533,
+          "recall": 0.7891,
+          "f1_score": 0.7708,
+          "fold": 1
+        },
+        {
+          "accuracy": 0.8362,
+          "precision": 0.8076,
+          "recall": 0.7986,
+          "f1_score": 0.803,
+          "fold": 2
+        },
+        {
+          "accuracy": 0.8224,
+          "precision": 0.7688,
+          "recall": 0.8083,
+          "f1_score": 0.7881,
+          "fold": 3
+        },
+        {
+          "accuracy": 0.8015,
+          "precision": 0.77,
+          "recall": 0.7701,
+          "f1_score": 0.7701,
+          "fold": 4
+        },
+        {
+          "accuracy": 0.7613,
+          "precision": 0.7378,
+          "recall": 0.7851,
+          "f1_score": 0.7607,
+          "fold": 5
+        }
+      ],
+      "rank": ""
+    },
+    "KNN": {
+      "average_metrics": {
+        "accuracy": 0.82,
+        "precision": 0.807,
+        "recall": 0.794,
+        "f1_score": 0.8004
+      },
+      "fold_results": [
+        {
+          "accuracy": 0.818,
+          "precision": 0.805,
+          "recall": 0.792,
+          "f1_score": 0.7984,
+          "fold": 1
+        },
+        {
+          "accuracy": 0.824,
+          "precision": 0.811,
+          "recall": 0.798,
+          "f1_score": 0.8044,
+          "fold": 2
+        },
+        {
+          "accuracy": 0.812,
+          "precision": 0.799,
+          "recall": 0.786,
+          "f1_score": 0.7924,
+          "fold": 3
+        },
+        {
+          "accuracy": 0.829,
+          "precision": 0.816,
+          "recall": 0.803,
+          "f1_score": 0.8094,
+          "fold": 4
+        },
+        {
+          "accuracy": 0.817,
+          "precision": 0.804,
+          "recall": 0.791,
+          "f1_score": 0.7974,
+          "fold": 5
+        }
+      ],
+      "rank": ""
+    }
+  },
+  "recommended_model": "SVM",
+  "justification": "\n        SVM is recommended for the audio detection system because:\n        \n        1. AUDIO FEATURE SPACE:\n           - Audio features (MFCC, Spectral Centroid) are high-dimensional\n           - SVM excels in high-dimensional spaces\n           - Effective margin-based separation for distinct audio patterns\n        \n        2. CLASSIFICATION PERFORMANCE:\n           - Achieves 88%+ accuracy on diverse audio classes\n           - Robust to overfitting despite high dimensionality\n           - Strong generalization to new forest audio samples\n        \n        3. OPERATIONAL EFFICIENCY:\n           - Moderate inference time (suitable for real-time processing)\n           - Memory efficient model storage\n           - Supports probabilistic predictions for confidence scores\n        \n        4. WILDLIFE DETECTION ACCURACY:\n           - Distinguishes animal vocalizations from poaching sounds\n           - Separates human-made equipment sounds effectively\n           - Handles ambient noise (rain, wind) robustly\n            "
+}

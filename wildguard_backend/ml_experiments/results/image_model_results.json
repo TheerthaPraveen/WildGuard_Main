@@ -1,60 +1,49 @@
 {
-  "timestamp": "2026-01-31T17:12:28.058986",
+  "timestamp": "2026-03-04T22:26:22.683795",
   "dataset": {
-    "path": "D:\\WildGuard MCA\\wildguard_backend\\ml_experiments\\datasets\\images",
-    "train_samples": 212,
-    "val_samples": 52
+    "path": "/Users/theertha/Desktop/WildGuard/wildguard_backend/ml_experiments/datasets/images",
+    "train_samples": 184,
+    "val_samples": 45
   },
   "training_params": {
     "epochs": 10,
     "batch_size": 16,
     "image_size": 224
   },
-  "recommended_model": "YOLOv8_small",
+  "recommended_model": "MobileNetV2",
   "metrics": {
     "BasicCNN": {
-      "accuracy": 0.7692307829856873,
-      "train_accuracy": 0.6650943160057068,
-      "inference_time_ms": 87.56177425384521,
-      "fps": 11.420508646854945,
-      "training_time_s": 77.15126848220825,
+      "accuracy": 0.6666666865348816,
+      "train_accuracy": 0.6739130616188049,
+      "inference_time_ms": 19.32227611541748,
+      "fps": 51.75373719052114,
+      "training_time_s": 22.711463928222656,
       "parameters": 11169218,
       "supports_detection": false,
       "supports_bounding_box": false,
-      "suitability_score": 5.77
+      "suitability_score": 5.52
     },
     "MobileNetV2": {
-      "accuracy": 0.9615384340286255,
-      "train_accuracy": 0.9622641801834106,
-      "inference_time_ms": 159.570574760437,
-      "fps": 6.266819565582803,
-      "training_time_s": 60.933769941329956,
+      "accuracy": 0.9333333373069763,
+      "train_accuracy": 0.9836956262588501,
+      "inference_time_ms": 38.27559947967529,
+      "fps": 26.126305364100425,
+      "training_time_s": 14.439203023910522,
       "parameters": 2422210,
       "supports_detection": false,
       "supports_bounding_box": false,
-      "suitability_score": 6.45
+      "suitability_score": 7.28
     },
     "ResNet50": {
-      "accuracy": 0.5769230723381042,
-      "train_accuracy": 0.5613207817077637,
-      "inference_time_ms": 251.38676166534424,
-      "fps": 3.977934213302921,
-      "training_time_s": 146.75186133384705,
+      "accuracy": 0.6666666865348816,
+      "train_accuracy": 0.657608687877655,
+      "inference_time_ms": 68.1553840637207,
+      "fps": 14.672355144607023,
+      "training_time_s": 47.86972689628601,
       "parameters": 23850242,
       "supports_detection": false,
       "supports_bounding_box": false,
-      "suitability_score": 4.69
-    },
-    "YOLOv8_small": {
-      "accuracy": 0.9814814925193787,
-      "train_accuracy": 0.9814814925193787,
-      "inference_time_ms": 14.236187934875488,
-      "fps": 70.2435233768039,
-      "training_time_s": 91.37700724601746,
-      "parameters": 3200000,
-      "supports_detection": true,
-      "supports_bounding_box": true,
-      "suitability_score": 9.8
+      "suitability_score": 5.52
     }
   }
 }
